@@ -15,7 +15,14 @@ const httpServer = createServer(app);
 
 // Security & Request Parsing Guardrails
 app.use(helmet());
-app.use(cors({ origin: ['http://localhost:5173', 'http://127.0.0.1:5173'], credentials: true }));
+app.use(cors({ 
+  origin: [
+    'http://localhost:5173', 
+    'http://127.0.0.1:5173', 
+    'https://ai-course-builder0.netlify.app' 
+  ], 
+  credentials: true 
+}));
 app.use(express.json());
 
 // Automated Rate Limiter to guard LLM Endpoints
